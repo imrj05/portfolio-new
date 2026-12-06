@@ -4,15 +4,20 @@ interface TechnicalSectionProps {
     intro?: string;
     meta?: string;
     children: React.ReactNode;
-    staggerClass?: string;
 }
 
-export default function TechnicalSection({ id, label, intro, meta, children, staggerClass = '' }: TechnicalSectionProps) {
+export default function TechnicalSection({ id, label, intro, meta, children }: TechnicalSectionProps) {
+    const headingId = id ? `${id}-title` : undefined;
+
     return (
-        <section id={id} className={`section animate-reveal ${staggerClass}`}>
+        <section id={id} className="section" aria-labelledby={headingId}>
             <div className="container">
                 <header className="section-head">
-                    <h2 className="section-label">[ {label} ]</h2>
+                    <h2 className="section-label" id={headingId}>
+                        <span aria-hidden="true">[ </span>
+                        {label}
+                        <span aria-hidden="true"> ]</span>
+                    </h2>
                     {intro ? <p className="section-intro">{intro}</p> : null}
                     {meta ? <span className="section-meta">{meta}</span> : null}
                 </header>

@@ -9,8 +9,8 @@ export default function ProjectsSection() {
             id="work"
             label="Work"
             intro="Apps and tools I've built — native desktop clients, design systems, browser extensions, and open-source packages."
-            meta="2023 — 2026"
-            staggerClass="stagger-1"
+            meta="2023–2026"
+           
         >
             <div className="work-grid">
                 {works.map((project, i) => {
@@ -22,7 +22,7 @@ export default function ProjectsSection() {
                                 {project.screenshots ? (
                                     <img
                                         src={project.screenshots}
-                                        alt={`${project.name} — ${project.category}`}
+                                        alt=""
                                         className="work-cover-img"
                                         loading="lazy"
                                     />

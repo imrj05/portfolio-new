@@ -18,7 +18,7 @@ export default function GitHubActivitySection() {
             id="activity"
             label="Pinned"
             intro="Selected repositories, straight from GitHub."
-            staggerClass="stagger-5"
+           
         >
             <div className="gh-strip-list">
                 {pinnedRepos.map((repo) => {

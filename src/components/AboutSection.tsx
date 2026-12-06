@@ -9,7 +9,7 @@ const stats = about.highlights
 
 export default function AboutSection() {
     return (
-        <TechnicalSection id="about" label="About" staggerClass="stagger-3">
+        <TechnicalSection id="about" label="About">
             <div className="about-layout">
                 <div className="about-identity">
                     <img
