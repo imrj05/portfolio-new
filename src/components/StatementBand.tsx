@@ -1,8 +1,8 @@
 export default function StatementBand() {
     return (
-        <section className="statement">
+        <section className="statement" aria-labelledby="statement-title">
             <div className="container">
-                <h2 className="statement-text animate-reveal">
+                <h2 className="statement-text" id="statement-title">
                     Complex ideas,
                     <span className="statement-accent" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="currentColor">
@@ -11,9 +11,9 @@ export default function StatementBand() {
                     </span>
                     reliable products.
                 </h2>
-                <p className="statement-sub animate-reveal stagger-1">
-                    I build scalable web and mobile applications with React, React Native, Node.js,
-                    and AWS — helping teams ship fast without sacrificing quality.
+                <p className="statement-sub">
+                    I build scalable web and mobile applications with React, React Native, Node.js
+                    and AWS, helping teams ship fast without sacrificing quality.
                 </p>
             </div>
         </section>

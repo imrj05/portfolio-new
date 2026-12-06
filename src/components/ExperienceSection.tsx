@@ -7,8 +7,8 @@ export default function ExperienceSection() {
             id="experience"
             label="Experience"
             intro={`${getTotalExperienceDuration()} of hands-on experience across full-stack product development, APIs, team coordination, and modern web tooling.`}
-            meta="2018 — Present"
-            staggerClass="stagger-2"
+            meta="2018–Present"
+           
         >
             <div className="xp-table">
                 <div className="xp-head" aria-hidden="true">
@@ -27,7 +27,7 @@ export default function ExperienceSection() {
                             ) : (
                                 exp.company
                             )}
-                            {exp.current ? <span className="xp-dot" title="Current role" /> : null}
+                            {exp.current ? <span className="xp-dot" aria-hidden="true" /> : null}
                         </span>
 
                         <span className="xp-role">{exp.role}</span>

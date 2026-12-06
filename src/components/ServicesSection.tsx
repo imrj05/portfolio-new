@@ -3,7 +3,7 @@ import { services } from '../data/portfolio';
 
 export default function ServicesSection() {
     return (
-        <TechnicalSection id="services" label="Services" staggerClass="stagger-4">
+        <TechnicalSection id="services" label="Services">
             <div className="services-list">
                 {services.map((service, i) => (
                     <div className="service-row" key={service.title}>

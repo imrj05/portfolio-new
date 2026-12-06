@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { resumeUrl, socialLinks } from '../data/portfolio';
+import { socialLinks } from '../data/portfolio';
 
 export default function Footer() {
     const year = new Date().getFullYear();
@@ -17,7 +17,6 @@ export default function Footer() {
                     <a className="footer-link" href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a className="footer-link" href={socialLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a className="footer-link" href={socialLinks.twitter} target="_blank" rel="noopener noreferrer">X / Twitter</a>
-                    <a className="footer-link" href={resumeUrl} target="_blank" rel="noopener noreferrer">Resume</a>
                 </nav>
 
                 <div className="footer-credit">

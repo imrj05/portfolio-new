@@ -118,6 +118,7 @@ SAR Software Solutions   Software Developer          20XX – 20XX
 - Not a section. One `[ Pinned ]` strip with the pinned repositories as text rows, then `See GitHub ↗`.
 - GitHub's REST API doesn't expose pinned repos, so the list lives in `pinnedRepos` in `src/data/portfolio.ts` (update when pins change).
 - Keeps the signal without breaking minimalism.
+- Rows use the same fixed trailing column (`9rem`) as the Experience table, so descriptions share one left edge regardless of language label width.
 
 ### 9. Footer / contact
 - Giant `Let's talk` (same scale as hero wordmark).
@@ -163,5 +164,5 @@ SAR Software Solutions   Software Developer          20XX – 20XX
 
 **Remaining**
 - [ ] Step 5 — real cover images for the 8 apps. Typographic number covers are in place as intentional placeholders; swap by adding an image inside `.work-cover`.
-- [ ] Content note: the about summary says "7+ years" while the computed stat row says "8+" — pick one source of truth.
+- [x] Content note: the about summary now builds its years figure from `getTotalExperienceYearsLabel()`, the single source of truth shared with the stat row. The home SEO description in `src/seo/routes.ts` uses it too, and `scripts/prerender-seo.mjs` writes that description into the built `index.html`, `404.html` and `site.webmanifest`.
 - [ ] Content note: `pinnedRepos` in `portfolio.ts` is manual — keep it in sync with the pinned list on github.com/imrj05.

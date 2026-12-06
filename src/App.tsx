@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import './App.css'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import Header from './components/Header'
@@ -12,6 +12,18 @@ import ProjectDetailPage from './pages/ProjectDetailPage'
 
 function ScrollToHash() {
     const location = useLocation()
+    const isFirstRender = useRef(true)
+
+    // Client-side navigation resets nothing for screen readers: move focus to the new view.
+    useEffect(() => {
+        if (isFirstRender.current) {
+            isFirstRender.current = false
+            return
+        }
+        if (!location.hash) {
+            document.getElementById('main')?.focus({ preventScroll: true })
+        }
+    }, [location.pathname, location.hash])
 
     useEffect(() => {
         if (!location.hash) {

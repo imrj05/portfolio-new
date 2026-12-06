@@ -1,21 +1,35 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return document.documentElement.getAttribute('data-theme') || 'dark';
-    }
-    return 'dark';
-  });
+type Theme = 'light' | 'dark';
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+function readTheme(): Theme {
+  if (typeof document === 'undefined') return 'dark';
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+
+function applyTheme(theme: Theme) {
+  const root = document.documentElement;
+  // Freeze transitions for one frame so every color doesn't animate at once.
+  root.classList.add('theme-switching');
+  root.setAttribute('data-theme', theme);
+  void root.offsetHeight;
+  requestAnimationFrame(() => root.classList.remove('theme-switching'));
+
+  try {
     localStorage.setItem('theme', theme);
-  }, [theme]);
+  } catch {
+    /* storage unavailable — theme still applies for this visit */
+  }
+}
+
+export default function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>(readTheme);
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    setTheme(next);
   };
 
   return (
@@ -24,9 +38,8 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       className="theme-toggle-btn"
       aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-      aria-pressed={theme === 'dark'}
     >
-      {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+      {theme === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
     </button>
   );
 }

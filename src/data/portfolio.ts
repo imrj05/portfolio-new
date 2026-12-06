@@ -141,7 +141,7 @@ export function getExperienceDurationMonths(entry: Experience, now = new Date())
   return end - start + 1;
 }
 export function formatExperienceRange(entry: Experience) {
-  return `${formatMonthLabel(entry.startDate)} - ${entry.endDate ? formatMonthLabel(entry.endDate) : 'Present'}`;
+  return `${formatMonthLabel(entry.startDate)} – ${entry.endDate ? formatMonthLabel(entry.endDate) : 'Present'}`;
 }
 export function formatExperienceDuration(entry: Experience, now = new Date()) {
   return formatDurationFromMonths(getExperienceDurationMonths(entry, now));
@@ -172,7 +172,7 @@ export function getTotalExperienceYearsLabel(now = new Date()) {
 }
 export const about = {
   summary:
-    'I\'m a full-stack developer based in India with 7+ years of experience shipping production-grade web and mobile applications. I\'ve worked across OTT, fintech, e-commerce, LMS, and operations platforms — owning features end-to-end from architecture to deployment.',
+    `I'm a full-stack developer based in India with ${getTotalExperienceYearsLabel()} years of experience shipping production-grade web and mobile applications. I've worked across OTT, fintech, e-commerce, LMS, and operations platforms — owning features end-to-end from architecture to deployment.`,
   highlights: [
     { label: 'Years', value: getTotalExperienceYearsLabel() },
     { label: 'Projects', value: '20+' },
@@ -180,8 +180,6 @@ export const about = {
     { label: 'Location', value: 'India' },
   ],
 };
-export const resumeUrl =
-    'https://ik.imagekit.io/rjkashyap05/portfolio/resume_rajeshwar.pdf?ik-sdk-version=javascript-1.4.3&updatedAt=1662305306215';
 export const socialLinks = {
     email: 'rajeshwar@rajeshwarkashyap.in',
     github: 'https://github.com/imrj05',
