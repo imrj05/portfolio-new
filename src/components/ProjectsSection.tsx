@@ -19,8 +19,19 @@ export default function ProjectsSection() {
                     return (
                         <Link to={`/projects/${project.slug}`} className="work-item" key={project.slug}>
                             <div className="work-cover">
-                                <span className="work-cover-tag">{project.category}</span>
-                                <span className="work-cover-index">{index}</span>
+                                {project.screenshots ? (
+                                    <img
+                                        src={project.screenshots}
+                                        alt={`${project.name} — ${project.category}`}
+                                        className="work-cover-img"
+                                        loading="lazy"
+                                    />
+                                ) : (
+                                    <>
+                                        <span className="work-cover-tag">{project.category}</span>
+                                        <span className="work-cover-index">{index}</span>
+                                    </>
+                                )}
                             </div>
                             <div className="work-row">
                                 <span className="work-index">{index}</span>

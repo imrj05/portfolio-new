@@ -8,7 +8,7 @@ import GitHubActivitySection from '../components/GitHubActivitySection'
 
 export default function HomePage() {
     return (
-        <main className="main-content">
+        <main className="main-content" id="main" tabIndex={-1}>
             <Hero />
             <StatementBand />
             <ProjectsSection />

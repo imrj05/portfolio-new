@@ -265,7 +265,7 @@ export const projects: Project[] = [
     description: 'A native desktop workbench for the pi coding agent — a chat-style GUI rendered entirely in Rust on GPUI, speaking pi\'s RPC protocol directly over stdio.',
     githubUser: 'imrj05',
     githubRepo: 'orbit',
-    screenshots: '/showcase/orbit-session.webp',
+    screenshots: '/showcase/orbit.webp',
     technologies: ['Rust', 'GPUI', 'pi CLI RPC', 'stdio'],
     highlights: [
       'Chat-style agent sessions with streaming replies, tool rows, and plan/build/ask workflow modes',
@@ -301,6 +301,7 @@ export const projects: Project[] = [
     description: 'A menu-bar macOS app that sends and receives files and links with nearby Android devices over the local network, implementing Google\'s Nearby Share / Quick Share protocol.',
     githubUser: 'imrj05',
     githubRepo: 'MacShare',
+    screenshots: '/showcase/mac-share.webp',
     technologies: ['Swift', 'SwiftUI', 'Nearby Share Protocol', 'Share Extension'],
     highlights: [
       'Menu bar first — send and receive without leaving what you are doing',
@@ -336,6 +337,7 @@ export const projects: Project[] = [
     description: 'A private, local-first voice dictation app for macOS — a global hotkey records speech, Whisper transcribes on-device, and the text lands at the cursor.',
     githubUser: 'imrj05',
     githubRepo: 'vox-app',
+    screenshots: '/showcase/vox.webp',
     technologies: ['Tauri', 'TypeScript', 'Rust', 'Whisper', 'Metal', 'SQLite'],
     highlights: [
       'Fully on-device Whisper transcription with Metal GPU acceleration',
@@ -371,6 +373,7 @@ export const projects: Project[] = [
     description: 'A polished React Native toast library that helps teams add animated, theme-aware notifications without building a custom feedback system from scratch.',
     githubUser: 'imrj05',
     githubRepo: 'react-native-animated-toast-alerts',
+    screenshots: '/showcase/react-native-animated-toast-alerts.webp',
     technologies: ['React Native', 'TypeScript', 'Animated API', 'Lucide Icons', 'npm'],
     highlights: [
       'Published npm package with provider and hook-based API',
@@ -406,6 +409,7 @@ export const projects: Project[] = [
     description: 'A privacy-first Chrome extension for generating strong passwords, memorable passphrases, and PINs directly in the browser using secure randomness.',
     githubUser: 'imrj05',
     githubRepo: 'password-ganerator',
+    screenshots: '/showcase/password-generator.webp',
     technologies: ['React', 'Vite', 'Tailwind CSS', 'Chrome APIs', 'Web Crypto API', 'Vitest'],
     highlights: [
       'Cryptographically secure generation using crypto.getRandomValues()',
@@ -438,6 +442,7 @@ export const projects: Project[] = [
     description: 'A developer-focused new-tab extension that turns Chrome into a more useful daily workspace with bookmarks, tools, notes, timers, and quick-access context.',
     githubUser: 'imrj05',
     githubRepo: 'Developer-Workspace',
+    screenshots: '/showcase/developer-workspace.webp',
     technologies: ['JavaScript', 'Chrome Extension APIs', 'Chrome Storage Sync', 'Bookmarks API', 'History API'],
     highlights: [
       'Replaces the new tab page with a productivity-focused dashboard',
@@ -470,6 +475,7 @@ export const projects: Project[] = [
     description: 'A token-driven React design system and documentation platform built to help teams ship consistent, reusable UI patterns across products.',
     githubUser: 'work-rjkashyap',
     githubRepo: 'unified-ui',
+    screenshots: '/showcase/unified-ui.webp',
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS v4', 'Radix UI', 'Framer Motion', 'Fumadocs'],
     highlights: [
       'Monorepo with a publishable UI package and interactive docs portal',
@@ -570,6 +576,7 @@ export const projects: Project[] = [
     description: 'A fast native database client that brings querying, schema management, secure connections, and multi-database workflows into one desktop interface.',
     githubUser: 'imrj05',
     githubRepo: 'db-connect',
+    screenshots: '/showcase/db-connect.webp',
     technologies: ['Tauri 2', 'Rust', 'React 19', 'TypeScript', 'CodeMirror 6', 'TanStack Table', 'SQLx'],
     highlights: [
       'Works with PostgreSQL, MySQL, SQLite, MongoDB, and Redis',

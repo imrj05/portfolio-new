@@ -9,7 +9,7 @@ export default function BlogDetailPage() {
     if (!post) return <Navigate to="/blogs" replace />;
 
     return (
-        <main className="main-content">
+        <main className="main-content" id="main" tabIndex={-1}>
             <article className="blog-detail container">
                 <div className="blog-detail-header animate-reveal stagger-1">
                     <Link to="/blogs" className="blogs-back">

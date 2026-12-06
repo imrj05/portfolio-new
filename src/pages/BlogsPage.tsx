@@ -4,7 +4,7 @@ import { posts, formatDate } from '../data/blogs';
 
 export default function BlogsPage() {
     return (
-        <main className="main-content">
+        <main className="main-content" id="main" tabIndex={-1}>
             <section className="blogs-page container">
                 <div className="blogs-header animate-reveal stagger-1">
                     <Link to="/" className="blogs-back">

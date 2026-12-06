@@ -11,7 +11,7 @@ export default function ProjectDetailPage() {
     const repoUrl = `https://github.com/${project.githubUser}/${project.githubRepo}`;
 
     return (
-        <main className="main-content">
+        <main className="main-content" id="main" tabIndex={-1}>
             <article className="project-detail container">
                 <div className="project-detail-header animate-reveal stagger-1">
                     <Link to="/#work" className="blogs-back">
@@ -77,7 +77,7 @@ export default function ProjectDetailPage() {
                         ))}
                     </section>
 
-                    <aside className="project-detail-sidebar animate-reveal stagger-3">
+                    <div className="project-detail-sidebar animate-reveal stagger-3">
                         <div className="project-detail-panel">
                             <h2 className="project-detail-panel-title">Key Highlights</h2>
                             <div className="project-detail-highlight-list">
@@ -99,7 +99,7 @@ export default function ProjectDetailPage() {
                                 ))}
                             </div>
                         </div>
-                    </aside>
+                    </div>
                 </div>
             </article>
         </main>

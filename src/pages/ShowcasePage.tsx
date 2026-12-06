@@ -77,7 +77,7 @@ function ShowcaseCard({ app, index }: { app: ShowcaseApp; index: number }) {
 
 export default function ShowcasePage() {
     return (
-        <main className="main-content">
+        <main className="main-content" id="main" tabIndex={-1}>
             <section className="showcase-page container">
                 <div className="showcase-header animate-reveal stagger-1">
                     <Link to="/" className="blogs-back">

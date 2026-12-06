@@ -19,10 +19,12 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button 
+    <button
+      type="button"
       onClick={toggleTheme}
       className="theme-toggle-btn"
-      aria-label="Toggle Theme"
+      aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-pressed={theme === 'dark'}
     >
       {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
     </button>

@@ -12,7 +12,6 @@ export default function ExperienceSection() {
         >
             <div className="xp-table">
                 <div className="xp-head" aria-hidden="true">
-                    <span />
                     <span>Company</span>
                     <span>Role</span>
                     <span>Period</span>
@@ -20,15 +19,6 @@ export default function ExperienceSection() {
 
                 {experience.map((exp) => (
                     <div className="xp-row" key={`${exp.company}-${exp.startDate}`}>
-                        <span className="xp-logo-cell">
-                            <img
-                                src={exp.logoUrl}
-                                alt=""
-                                className="xp-logo"
-                                loading="lazy"
-                            />
-                        </span>
-
                         <span className="xp-company">
                             {exp.url ? (
                                 <a href={exp.url} target="_blank" rel="noopener noreferrer">

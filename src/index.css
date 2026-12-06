@@ -6,7 +6,7 @@
     --surface-strong: #ececee;
     --text-primary: #0a0a0a;
     --text-secondary: #5f5f66;
-    --text-label: #9c9ca6;
+    --text-label: #6b6b76;
     --accent: #22c55e;
     --accent-ink: #062b14;
     --border: #e4e4e7;
@@ -20,7 +20,7 @@
     --surface-strong: #1c1c1f;
     --text-primary: #f5f5f6;
     --text-secondary: #a1a1aa;
-    --text-label: #64646d;
+    --text-label: #8b8b96;
     --accent: #4ade80;
     --accent-ink: #062b14;
     --border: #242427;
@@ -57,6 +57,33 @@ pre {
 ::selection {
     background: var(--accent);
     color: var(--accent-ink);
+}
+
+:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 3px;
+}
+
+#main:focus {
+    outline: none;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0.75rem;
+    left: 1rem;
+    z-index: 200;
+    padding: 0.55rem 0.8rem;
+    background: var(--text-primary);
+    color: var(--background);
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transform: translateY(-300%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
 }
 
 .container {

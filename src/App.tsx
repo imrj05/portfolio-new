@@ -37,6 +37,9 @@ function App() {
         <BrowserRouter>
             <ScrollToHash />
             <SeoManager />
+            <a className="skip-link" href="#main">
+                Skip to content
+            </a>
             <div className="layout">
                 <Header />
                 <Routes>

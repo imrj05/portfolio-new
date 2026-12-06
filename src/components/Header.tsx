@@ -67,6 +67,7 @@ export default function Header() {
                                 key={item.href}
                                 href={item.href}
                                 className={`nav-link${activeSection === item.href.slice(1) ? ' nav-link--active' : ''}`}
+                                aria-current={activeSection === item.href.slice(1) ? 'location' : undefined}
                             >
                                 {item.label}
                                 {item.count ? <span className="nav-count">{item.count}</span> : null}
@@ -85,12 +86,14 @@ export default function Header() {
                     <Link
                         to="/showcase"
                         className={`nav-link${location.pathname.startsWith('/showcase') ? ' nav-link--active' : ''}`}
+                        aria-current={location.pathname.startsWith('/showcase') ? 'page' : undefined}
                     >
                         Showcase
                     </Link>
                     <Link
                         to="/blogs"
                         className={`nav-link${location.pathname.startsWith('/blogs') ? ' nav-link--active' : ''}`}
+                        aria-current={location.pathname.startsWith('/blogs') ? 'page' : undefined}
                     >
                         Writing
                     </Link>
