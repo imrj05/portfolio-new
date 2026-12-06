@@ -1,8 +1,13 @@
-import { ArrowDown } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowDown, Pause, Play } from 'lucide-react';
+import Halftone from './Halftone';
 
 export default function Hero() {
+    const [motionPaused, setMotionPaused] = useState(false);
+
     return (
         <section className="hero" id="home">
+            <Halftone animated paused={motionPaused} fadeBottom className="hero-halftone" />
             <div className="container hero-inner">
                 <p className="hero-status animate-reveal stagger-1">
                     <span className="hero-dot" aria-hidden="true" />
@@ -21,7 +26,17 @@ export default function Hero() {
             </div>
             <div className="container hero-foot animate-reveal stagger-5">
                 <span>Bhilai, India</span>
-                <span>React · React Native · Node.js · AWS</span>
+                <span className="hero-foot-end">
+                    <span>React · React Native · Node.js · AWS</span>
+                    <button
+                        type="button"
+                        className="hero-motion-toggle"
+                        onClick={() => setMotionPaused((paused) => !paused)}
+                        aria-label={motionPaused ? 'Play background animation' : 'Pause background animation'}
+                    >
+                        {motionPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+                    </button>
+                </span>
             </div>
         </section>
     );

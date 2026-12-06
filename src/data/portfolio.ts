@@ -172,7 +172,7 @@ export function getTotalExperienceYearsLabel(now = new Date()) {
 }
 export const about = {
   summary:
-    'I\'m a full-stack developer based in India with 7+ years of experience shipping production-grade web and mobile applications. I\'ve worked across OTT, fintech, e-commerce, LMS, and operations platforms — owning features end-to-end from architecture to deployment.',
+    `I'm a full-stack developer based in India with ${getTotalExperienceYearsLabel()} years of experience shipping production-grade web and mobile applications. I've worked across OTT, fintech, e-commerce, LMS, and operations platforms — owning features end-to-end from architecture to deployment.`,
   highlights: [
     { label: 'Years', value: getTotalExperienceYearsLabel() },
     { label: 'Projects', value: '20+' },

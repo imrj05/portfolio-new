@@ -1,4 +1,4 @@
-import { projects } from '../data/portfolio';
+import { getTotalExperienceYearsLabel, projects } from '../data/portfolio';
 import { posts } from '../data/blogs';
 import { showcaseApps } from '../data/showcase';
 import { SITE_URL } from './site';
@@ -28,8 +28,8 @@ export interface SeoRoute {
     card?: OgCard;
 }
 
-const HOME_DESCRIPTION =
-    'Full-stack developer building scalable web and mobile apps with React, Node.js, and AWS. 7+ years shipping production products across fintech and SaaS.';
+// Years come from the experience timeline, the same source as the About section.
+const HOME_DESCRIPTION = `Full-stack developer building scalable web and mobile apps with React, Node.js, and AWS. ${getTotalExperienceYearsLabel()} years shipping production products across fintech and SaaS.`;
 
 const home: SeoRoute = {
     path: '/',

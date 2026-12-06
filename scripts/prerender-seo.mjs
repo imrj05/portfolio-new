@@ -77,4 +77,11 @@ await writeFile(
         .replace('<div id="root"></div>', renderFallbackRoot(homeRoute))
 );
 
+// public/site.webmanifest is copied verbatim; sync its description with the
+// home route so the computed years figure never goes stale there either.
+const manifestPath = path.join(distDir, 'site.webmanifest');
+const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+manifest.description = homeRoute.description;
+await writeFile(manifestPath, `${JSON.stringify(manifest, null, 4)}\n`);
+
 console.log(`Prerendered SEO metadata for ${routes.length} routes.`);
