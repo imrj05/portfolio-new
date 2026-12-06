@@ -1,73 +1,67 @@
-# React + TypeScript + Vite
+# Rajeshwar Kashyap
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Full-stack developer. I build web and mobile products end to end — architecture, API, interface, and the deployment that puts it in front of people.
 
-Currently, two official plugins are available:
+Based in Bhilai, Chhattisgarh, India.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## About
 
-## React Compiler
+I've spent 7+ years shipping production-grade web and mobile applications across OTT, fintech, e-commerce, LMS, and operations platforms, owning features end to end — from architecture to deployment.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+I work across the whole stack. On the frontend that's React, Next.js and TypeScript; on mobile, React Native; on the server, Node.js alongside PHP and Laravel where a project already lives there. I've been moving toward native desktop work too — Tauri, Rust, and SwiftUI — because the same product instincts apply, just with a different set of constraints.
 
-## Expanding the ESLint configuration
+What I focus on:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Taking a feature from idea to deployed
+- APIs and data models that hold up as a product grows
+- Performance and reliability work on systems that are already live
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## What I do
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| | |
+| --- | --- |
+| **Web development** | Responsive, performant web apps with React, Next.js and modern frontend tooling |
+| **Mobile development** | Cross-platform apps with React Native, built for native-feel interaction |
+| **API & backend** | REST APIs and server-side logic with Node.js, PHP and Laravel |
+| **Cloud & deployment** | Infrastructure, CI/CD and containerised environments on AWS, Vercel and Docker |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Tech I work with
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Category | |
+| --- | --- |
+| **Frontend** | React · Next.js · TypeScript · Tailwind CSS · Vite |
+| **Desktop & native** | Tauri · Electron · Rust · SwiftUI |
+| **Mobile** | React Native |
+| **Backend** | Node.js · Express · PHP · Laravel · CodeIgniter |
+| **Database** | PostgreSQL · MySQL · SQLite · MongoDB · Redis |
+| **Cloud & DevOps** | AWS · Vercel · Docker |
+| **Tools** | Git · GitHub · VS Code |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## By the numbers
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+**7+** years · **20+** projects · **5+** domains
+
+## Top projects
+
+| Project | What it is | Links |
+| --- | --- | --- |
+| **Orbit** | Native desktop workbench for the pi coding agent — chat-style GUI rendered in Rust on GPUI, speaking pi's RPC protocol over stdio | [Site](https://orbit.rajeshwarkashyap.in) · [Repo](https://github.com/imrj05/orbit) |
+| **Vox** | Local-first dictation for macOS: global hotkey, on-device Whisper with Metal, text inserted at the cursor | [Site](https://vox.rajeshwarkashyap.in) · [Repo](https://github.com/imrj05/vox-app) |
+| **DB Connect** | Database GUI for macOS and Windows, built for daily use | [Repo](https://github.com/imrj05/db-connect) |
+| **GitHub Card Creator** | Generates 1280×640 social preview cards for any repository | [Live demo](https://github-card-creater.vercel.app/) · [Repo](https://github.com/imrj05/github-card-creater) |
+| **Password Generator** | Chrome extension for passwords, passphrases and PINs, generated locally with Web Crypto | [Chrome Web Store](https://chromewebstore.google.com/detail/securepass-generator/iillkojencnommaljcgiommobneopafa) · [Repo](https://github.com/imrj05/password-ganerator) |
+| **React Native Animated Toast Alerts** | Toast library for React Native — stacked animations, swipe to dismiss, theme-aware | [npm](https://www.npmjs.com/package/react-native-animated-toast-alerts) · [Repo](https://github.com/imrj05/react-native-animated-toast-alerts) |
+
+## Writing
+
+I write about building software — architecture decisions, lessons from production, and things I've picked up along the way.
+
+## Contact
+
+- Email — [rajeshwar@rajeshwarkashyap.in](mailto:rajeshwar@rajeshwarkashyap.in)
+- GitHub — [@imrj05](https://github.com/imrj05)
+- LinkedIn — [rajeshwar-kashyap](https://linkedin.com/in/rajeshwar-kashyap)
+- X — [@i_am_rj05](https://x.com/i_am_rj05)
+- Résumé — [PDF](https://ik.imagekit.io/rjkashyap05/portfolio/resume_rajeshwar.pdf)
+
+Always happy to talk about a product that needs building or a system that needs fixing.

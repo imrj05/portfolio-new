@@ -40,10 +40,37 @@ async function toDataUrl(publicPath) {
     return `data:${mime};base64,${data.toString('base64')}`;
 }
 
-function renderCard(card, screenshot, siteHost) {
-    const chips = (card.chips ?? [])
-        .map((chip) => `<span class="chip">${escapeHtml(chip)}</span>`)
-        .join('');
+// One poster design for every card. The portrait and the project screenshots
+// keep their own aspect ratios, so the block is sized by its content.
+const HOME_PORTRAIT = '/branding/avatar.jpg';
+
+const THEMES = {
+    light: {
+        bg: '#ebebeb',
+        ink: '#161616',
+        muted: '#5f5f66',
+        dot: 'rgba(22, 22, 22, 0.22)',
+        accent: '#16a34a',
+        edge: 'rgba(22, 22, 22, 0.10)',
+    },
+    dark: {
+        bg: '#0a0a0a',
+        ink: '#f5f5f6',
+        muted: '#a1a1aa',
+        dot: 'rgba(245, 245, 246, 0.20)',
+        accent: '#4ade80',
+        edge: 'rgba(245, 245, 246, 0.12)',
+    },
+};
+
+function truncate(text, limit) {
+    if (text.length <= limit) return text;
+    const cut = text.slice(0, limit);
+    return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+}
+
+function renderPoster({ theme, eyebrow, headline, description, image, imageSize }) {
+    const dots = '<i></i>'.repeat(84);
 
     return `<!doctype html>
 <html>
@@ -55,91 +82,85 @@ function renderCard(card, screenshot, siteHost) {
 <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { width: 1200px; height: 630px; overflow: hidden; }
-    body { background: #0a0a0a; }
-    .card {
-        width: 1200px;
-        height: 630px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 60px 72px 56px;
-        background: #0a0a0a;
-        background-image: radial-gradient(circle at 0% 0%, rgba(74, 222, 128, 0.18), transparent 18%);
-        color: #f5f5f6;
+    body {
+        background: ${theme.bg};
+        color: ${theme.ink};
         font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
     }
-    .top, .bottom { display: flex; justify-content: space-between; align-items: center; }
-    .pill {
-        padding: 8px 16px;
-        border-radius: 999px;
-        background: #18181b;
-        color: #a1a1aa;
-        font-size: 20px;
-        font-weight: 500;
+    .card { position: relative; width: 1200px; height: 630px; }
+    .dots {
+        position: absolute;
+        left: 40px;
+        top: 26px;
+        display: grid;
+        grid-template-columns: repeat(12, 46px);
+        grid-auto-rows: 46px;
     }
-    .domain { font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #64646d; }
-    .middle { display: flex; align-items: center; gap: 56px; }
-    .text { max-width: 580px; }
-    .card--wide .text { max-width: 1020px; }
+    .dots i { width: 4px; height: 4px; border-radius: 50%; background: ${theme.dot}; }
+    .wordmark {
+        position: absolute;
+        right: 40px;
+        top: 40px;
+        font-size: 92px;
+        font-weight: 600;
+        letter-spacing: -0.05em;
+        line-height: 1;
+    }
+    .wordmark .dot { color: ${theme.accent}; }
+    .image {
+        position: absolute;
+        left: 40px;
+        bottom: 44px;
+        object-fit: cover;
+        object-position: left top;
+        border: 1px solid ${theme.edge};
+    }
+    .text {
+        position: absolute;
+        bottom: 52px;
+        width: 620px;
+        text-align: right;
+        right: 40px;
+    }
+    /* Without an image the statement takes the place the portrait or
+       screenshot would have occupied, so the left column stays in use. */
+    .text--left { left: 40px; right: auto; text-align: left; }
     .eyebrow {
         font-family: 'JetBrains Mono', monospace;
-        font-size: 20px;
-        letter-spacing: 0.16em;
+        font-size: 15px;
+        letter-spacing: 0.18em;
         text-transform: uppercase;
-        color: #4ade80;
+        color: ${theme.accent};
     }
-    h1 { margin-top: 18px; font-size: 58px; font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; }
-    .card--wide h1 { font-size: 60px; }
+    h1 {
+        margin-top: 16px;
+        font-size: 44px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
     .desc {
-        margin-top: 20px;
-        font-size: 23px;
+        margin-top: 16px;
+        font-size: 19px;
         line-height: 1.45;
-        color: #a1a1aa;
+        color: ${theme.muted};
         display: -webkit-box;
-        -webkit-line-clamp: 3;
+        -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-    .chip {
-        padding: 7px 14px;
-        border: 1px solid #242427;
-        border-radius: 999px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 17px;
-        color: #a1a1aa;
-    }
-    .shot {
-        flex: none;
-        width: 420px;
-        height: 296px;
-        object-fit: cover;
-        object-position: left top;
-        border: 1px solid #242427;
-        border-radius: 14px;
-    }
-    .bottom { font-size: 21px; color: #64646d; }
-    .bottom .name { font-size: 23px; font-weight: 600; color: #f5f5f6; }
 </style>
 </head>
 <body>
-<div class="card${screenshot ? '' : ' card--wide'}">
-    <div class="top">
-        <span class="pill">portfolio</span>
-        <span class="domain">${escapeHtml(siteHost)}</span>
-    </div>
-    <div class="middle">
-        <div class="text">
-            <p class="eyebrow">${escapeHtml(card.eyebrow)}</p>
-            <h1>${escapeHtml(card.headline)}</h1>
-            <p class="desc">${escapeHtml(card.description)}</p>
-            ${chips ? `<div class="chips">${chips}</div>` : ''}
-        </div>
-        ${screenshot ? `<img class="shot" src="${screenshot}" alt="" />` : ''}
-    </div>
-    <div class="bottom">
-        <span class="name">Rajeshwar Kashyap</span>
-        <span>Full-Stack Developer</span>
+<div class="card">
+    <div class="dots">${dots}</div>
+    <div class="wordmark">rajeshwar<span class="dot">.</span></div>
+    ${image ? `<img class="image" style="width:${imageSize.width}px;height:${imageSize.height}px" src="${image}" alt="" />` : ''}
+    <div class="text${image ? '' : ' text--left'}">
+        <p class="eyebrow">${escapeHtml(eyebrow)}</p>
+        <h1>${escapeHtml(headline)}</h1>
+        ${description ? `<p class="desc">${escapeHtml(description)}</p>` : ''}
     </div>
 </div>
 </body>
@@ -147,38 +168,59 @@ function renderCard(card, screenshot, siteHost) {
 }
 
 const routes = await loadSeoRoutes();
-const cards = routes.filter((route) => route.card);
-const siteHost = new URL(routes[0].url).host;
+const only = process.argv.slice(2);
+const cards = routes.filter(
+    (route) => route.card && (only.length === 0 || only.some((name) => route.card.imagePath.endsWith(name)))
+);
 const outputDir = path.join(projectRoot, 'public', 'og');
 await mkdir(outputDir, { recursive: true });
 
 const htmlDir = await mkdtemp(path.join(os.tmpdir(), 'og-html-'));
 
 try {
-    for (const { card } of cards) {
-        const screenshot = card.screenshot ? await toDataUrl(card.screenshot) : '';
+    for (const route of cards) {
+        const { card } = route;
+        const isHome = route.path === '/';
+        const image = isHome ? await toDataUrl(HOME_PORTRAIT) : card.screenshot ? await toDataUrl(card.screenshot) : '';
+
+        const poster = {
+            eyebrow: card.eyebrow,
+            headline: card.headline,
+            description: isHome ? '' : truncate(card.description, 130),
+            image,
+            imageSize: isHome ? { width: 400, height: 400 } : { width: 500, height: 312 },
+        };
+
         const name = path.basename(card.imagePath);
-        const htmlPath = path.join(htmlDir, `${path.basename(name, '.png')}.html`);
-        const outputPath = path.join(outputDir, name);
+        const darkName = name.replace(/\.png$/, '-dark.png');
+        const jobs = [
+            { name, html: renderPoster({ ...poster, theme: THEMES.light }) },
+            { name: darkName, html: renderPoster({ ...poster, theme: THEMES.dark }) },
+        ];
 
-        await writeFile(htmlPath, renderCard(card, screenshot, siteHost));
-        await execFileAsync(
-            chrome,
-            [
-                '--headless=new',
-                '--disable-gpu',
-                '--hide-scrollbars',
-                '--no-sandbox',
-                '--force-device-scale-factor=1',
-                '--window-size=1200,630',
-                '--virtual-time-budget=5000',
-                `--screenshot=${outputPath}`,
-                `file://${htmlPath}`,
-            ],
-            { timeout: 60000 }
-        );
+        for (const job of jobs) {
+            const htmlPath = path.join(htmlDir, `${path.basename(job.name, '.png')}.html`);
+            const outputPath = path.join(outputDir, job.name);
 
-        console.log(`Generated ${path.relative(projectRoot, outputPath)}`);
+            await writeFile(htmlPath, job.html);
+            await execFileAsync(
+                chrome,
+                [
+                    '--headless=new',
+                    '--disable-gpu',
+                    '--hide-scrollbars',
+                    '--no-sandbox',
+                    '--force-device-scale-factor=1',
+                    '--window-size=1200,630',
+                    '--virtual-time-budget=5000',
+                    `--screenshot=${outputPath}`,
+                    `file://${htmlPath}`,
+                ],
+                { timeout: 60000 }
+            );
+
+            console.log(`Generated ${path.relative(projectRoot, outputPath)}`);
+        }
     }
 } finally {
     await rm(htmlDir, { recursive: true, force: true });
