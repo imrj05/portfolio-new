@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink, FolderGit2, Github } from 'lucide-react';
-import { getProjectBySlug } from '../data/portfolio';
+import { getProjectBySlug, withUtm } from '../data/portfolio';
 
 export default function ProjectDetailPage() {
     const { slug } = useParams<{ slug: string }>();
@@ -8,7 +8,7 @@ export default function ProjectDetailPage() {
 
     if (!project) return <Navigate to="/" replace />;
 
-    const repoUrl = `https://github.com/${project.githubUser}/${project.githubRepo}`;
+    const repoUrl = withUtm(`https://github.com/${project.githubUser}/${project.githubRepo}`);
 
     return (
         <main className="main-content" id="main" tabIndex={-1}>

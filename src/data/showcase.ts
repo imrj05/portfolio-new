@@ -1,4 +1,4 @@
-import { getProjectBySlug, type Project } from './portfolio';
+import { getProjectBySlug, withUtm, type Project } from './portfolio';
 
 export interface ShowcaseApp {
     project: Project;
@@ -28,7 +28,7 @@ export const showcaseApps: ShowcaseApp[] = showcaseSlugs.flatMap((slug) => {
     return [
         {
             project,
-            repoUrl: `https://github.com/${project.githubUser}/${project.githubRepo}`,
+            repoUrl: withUtm(`https://github.com/${project.githubUser}/${project.githubRepo}`),
             liveUrl: live.href,
             liveLabel: live.label,
             image: project.screenshots,

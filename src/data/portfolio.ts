@@ -3,6 +3,16 @@ import hyphunLogo from '../assets/experience/hyphun-logo.svg';
 import pvdLogo from '../assets/experience/pvd-logo.jpg';
 import sarLogo from '../assets/experience/sar-logo.png';
 import ssServicesHubLogo from '../assets/experience/ss-services-hub-logo.jpg';
+
+const UTM_SOURCE = 'rajeshwarkashyap.in';
+const UTM_CAMPAIGN = 'portfolio';
+
+// Tags outbound links so traffic coming from this site is attributable.
+export function withUtm(url: string) {
+  const separator = url.includes('?') ? '&' : '?';
+  return `${url}${separator}utm_source=${UTM_SOURCE}&utm_campaign=${UTM_CAMPAIGN}`;
+}
+
 export interface Experience {
   role: string;
   company: string;
@@ -289,7 +299,7 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: 'Project Site', href: 'https://orbit.rajeshwarkashyap.in' },
+      { label: 'Project Site', href: withUtm('https://orbitpi.app') },
     ],
   },
   {
@@ -325,7 +335,7 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: 'Download', href: 'https://github.com/imrj05/MacShare/releases' },
+      { label: 'Download', href: withUtm('https://github.com/imrj05/MacShare/releases') },
     ],
   },
   {
@@ -361,7 +371,7 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: 'Project Site', href: 'https://vox.rajeshwarkashyap.in' },
+      { label: 'Project Site', href: withUtm('https://vox.rajeshwarkashyap.in') },
     ],
   },
   {
@@ -397,7 +407,7 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: 'npm Package', href: 'https://www.npmjs.com/package/react-native-animated-toast-alerts' },
+      { label: 'npm Package', href: withUtm('https://www.npmjs.com/package/react-native-animated-toast-alerts') },
     ],
   },
   {
@@ -532,7 +542,7 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: 'Live Demo', href: 'https://github-card-creater.vercel.app/' },
+      { label: 'Live Demo', href: withUtm('https://github-card-creater.vercel.app/') },
     ],
   },
   {
@@ -600,7 +610,7 @@ export const projects: Project[] = [
       },
     ],
     links: [
-      { label: 'Project Site', href: 'https://db-connect.rajeshwarkashyap.in' },
+      { label: 'Project Site', href: withUtm('https://db-connect.rajeshwarkashyap.in') },
     ],
   },
   {
