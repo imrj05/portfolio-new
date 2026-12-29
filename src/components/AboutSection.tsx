@@ -1,66 +1,45 @@
-import TechnicalSection from './TechnicalSection';
-import { about, socialLinks, techStack } from '../data/portfolio';
-import { ArrowUpRight } from 'lucide-react';
+import Section from './Section';
+import Reveal from './Reveal';
+import { about, techStack } from '../data/portfolio';
 
-const stats = about.highlights
-    .filter((highlight) => highlight.label !== 'Location')
-    .map((highlight) => `${highlight.value} ${highlight.label.toLowerCase()}`)
-    .join(' · ');
+const facts = about.highlights.filter((highlight) => highlight.label !== 'Location');
 
 export default function AboutSection() {
     return (
-        <TechnicalSection id="about" label="About">
-            <div className="about-layout">
-                <div className="about-identity">
-                    <img
-                        src="/branding/avatar.jpg"
-                        alt="Rajeshwar Kashyap"
-                        className="about-avatar"
-                        width={400}
-                        height={400}
-                        loading="lazy"
-                    />
-                    <div className="about-id">
-                        <span className="about-name">Rajeshwar Kashyap</span>
-                        <span className="about-role">Full-stack developer</span>
-                        <a
-                            className="about-link"
-                            href={socialLinks.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            @imrj05
-                            <ArrowUpRight size={12} aria-hidden="true" />
-                        </a>
-                    </div>
-                </div>
+        <Section id="about" title="About">
+            <Reveal className="about-lead">
+                <img
+                    src="/branding/avatar.jpg"
+                    alt="Illustrated portrait of Rajeshwar Kashyap"
+                    className="about-avatar"
+                    width={400}
+                    height={400}
+                    loading="lazy"
+                />
+                <p className="about-text">{about.summary}</p>
+            </Reveal>
 
-                <div className="about-main">
-                    <p className="about-text">{about.summary}</p>
+            <Reveal>
+                <dl className="about-facts">
+                    {facts.map((fact) => (
+                        <div className="about-fact" key={fact.label}>
+                            <dt>{fact.label}</dt>
+                            <dd>{fact.value}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </Reveal>
 
-                    <div className="about-meta">
-                        <div className="about-meta-row">
-                            <span className="about-meta-label">Numbers</span>
-                            <span className="about-meta-value">{stats}</span>
+            <Reveal>
+                <dl className="about-stack">
+                    {techStack.map((category) => (
+                        <div className="about-stack-row" key={category.label}>
+                            <dt>{category.label}</dt>
+                            <dd>{category.items.join(', ')}</dd>
                         </div>
-                        <div className="about-meta-row">
-                            <span className="about-meta-label">Based in</span>
-                            <span className="about-meta-value">India [ Bhilai, Chhattisgarh ]</span>
-                        </div>
-                        <div className="about-meta-row">
-                            <span className="about-meta-label">Stack</span>
-                            <div className="about-meta-value about-stack">
-                                {techStack.map((category) => (
-                                    <div className="about-stack-row" key={category.label}>
-                                        <span className="about-stack-category">{category.label}</span>
-                                        <span>{category.items.join(' · ')}</span>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </TechnicalSection>
+                    ))}
+                </dl>
+            </Reveal>
+        </Section>
     );
 }

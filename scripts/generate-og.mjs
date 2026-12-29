@@ -35,138 +35,102 @@ function escapeHtml(value) {
 async function toDataUrl(publicPath) {
     const file = path.join(projectRoot, 'public', publicPath.replace(/^\//, ''));
     const extension = path.extname(file).toLowerCase();
-    const mime = extension === '.jpg' || extension === '.jpeg' ? 'image/jpeg' : `image/${extension.slice(1)}`;
+    const mime = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml' }[extension] ?? `image/${extension.slice(1)}`;
     const data = await readFile(file);
     return `data:${mime};base64,${data.toString('base64')}`;
 }
 
-// One poster design for every card. The portrait and the project screenshots
-// keep their own aspect ratios, so the block is sized by its content.
-const HOME_PORTRAIT = '/branding/avatar.jpg';
+// Colors come from the site's own custom properties, so the cards can't drift from it.
+async function loadThemes() {
+    const css = await readFile(path.join(projectRoot, 'src', 'index.css'), 'utf8');
+    const readBlock = (selector) => {
+        const start = css.indexOf(`${selector} {`);
+        if (start === -1) throw new Error(`No "${selector}" block in src/index.css`);
+        const block = css.slice(start, css.indexOf('}', start));
+        return Object.fromEntries([...block.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, key, value]) => [key, value]));
+    };
 
-const THEMES = {
-    light: {
-        bg: '#ebebeb',
-        ink: '#161616',
-        muted: '#5f5f66',
-        dot: 'rgba(22, 22, 22, 0.22)',
-        accent: '#16a34a',
-        edge: 'rgba(22, 22, 22, 0.10)',
-    },
-    dark: {
-        bg: '#0a0a0a',
-        ink: '#f5f5f6',
-        muted: '#a1a1aa',
-        dot: 'rgba(245, 245, 246, 0.20)',
-        accent: '#4ade80',
-        edge: 'rgba(245, 245, 246, 0.12)',
-    },
-};
-
-function truncate(text, limit) {
-    if (text.length <= limit) return text;
-    const cut = text.slice(0, limit);
-    return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+    return {
+        light: { ...readBlock(':root'), logo: await toDataUrl('/branding/logo-light.svg') },
+        dark: { ...readBlock("[data-theme='dark']"), logo: await toDataUrl('/branding/logo-dark.svg') },
+    };
 }
 
-function renderPoster({ theme, eyebrow, headline, description, image, imageSize }) {
-    const dots = '<i></i>'.repeat(84);
-
+// Two layouts. With an image: text on the left, the image on its flat mat on the
+// right, as on the site. Without one: a two-tone statement across the card.
+function renderPoster({ theme, headline, category, description, image, imageKind, tone }) {
     return `<!doctype html>
 <html>
 <head>
 <meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=block" rel="stylesheet" />
 <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { width: 1200px; height: 630px; overflow: hidden; }
     body {
-        background: ${theme.bg};
-        color: ${theme.ink};
-        font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
-    }
-    .card { position: relative; width: 1200px; height: 630px; }
-    .dots {
-        position: absolute;
-        left: 40px;
-        top: 26px;
-        display: grid;
-        grid-template-columns: repeat(12, 46px);
-        grid-auto-rows: 46px;
-    }
-    .dots i { width: 4px; height: 4px; border-radius: 50%; background: ${theme.dot}; }
-    .wordmark {
-        position: absolute;
-        right: 40px;
-        top: 40px;
-        font-size: 92px;
-        font-weight: 600;
-        letter-spacing: -0.05em;
-        line-height: 1;
-    }
-    .wordmark .dot { color: ${theme.accent}; }
-    .image {
-        position: absolute;
-        left: 40px;
-        bottom: 44px;
-        object-fit: cover;
-        object-position: left top;
-        border: 1px solid ${theme.edge};
+        display: flex;
+        gap: 48px;
+        padding: 40px;
+        background: ${theme.background};
+        color: ${theme['text-primary']};
+        font-family: 'Geist', system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
     }
     .text {
-        position: absolute;
-        bottom: 52px;
-        width: 620px;
-        text-align: right;
-        right: 40px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 12px 0 16px 16px;
     }
-    /* Without an image the statement takes the place the portrait or
-       screenshot would have occupied, so the left column stays in use. */
-    .text--left { left: 40px; right: auto; text-align: left; }
-    .eyebrow {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 15px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: ${theme.accent};
-    }
+    .logo { align-self: flex-start; height: 92px; margin-left: -8px; }
     h1 {
-        margin-top: 16px;
-        font-size: 44px;
+        font-size: 56px;
         font-weight: 500;
-        line-height: 1.2;
-        letter-spacing: -0.02em;
+        line-height: 1.1;
+        letter-spacing: -0.035em;
         text-wrap: balance;
     }
-    .desc {
-        margin-top: 16px;
-        font-size: 19px;
-        line-height: 1.45;
-        color: ${theme.muted};
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+    .category { font-size: 28px; line-height: 1.3; margin-top: 8px; color: ${theme['text-label']}; }
+    .desc { max-width: 680px; margin-top: 24px; font-size: 22px; line-height: 1.45; color: ${theme['text-secondary']}; text-wrap: pretty; }
+    .statement { max-width: 980px; font-size: 68px; }
+    .statement--beside { font-size: 50px; line-height: 1.14; }
+    .statement span { display: block; color: ${theme['text-label']}; }
+    .mat {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 600px;
+        border-radius: 24px;
+        background: ${theme[`mat-${tone}`]};
     }
+    .screenshot { width: 512px; border-radius: 10px; filter: drop-shadow(0 12px 20px rgb(0 0 0 / 0.18)); }
+    .portrait { width: 360px; height: 360px; border-radius: 50%; }
+    .mat--portrait { width: 500px; }
 </style>
 </head>
 <body>
-<div class="card">
-    <div class="dots">${dots}</div>
-    <div class="wordmark">rajeshwar<span class="dot">.</span></div>
-    ${image ? `<img class="image" style="width:${imageSize.width}px;height:${imageSize.height}px" src="${image}" alt="" />` : ''}
-    <div class="text${image ? '' : ' text--left'}">
-        <p class="eyebrow">${escapeHtml(eyebrow)}</p>
-        <h1>${escapeHtml(headline)}</h1>
-        ${description ? `<p class="desc">${escapeHtml(description)}</p>` : ''}
+    <div class="text">
+        <img class="logo" src="${theme.logo}" alt="" />
+        ${
+            category
+                ? `<div>
+            <h1>${escapeHtml(headline)}</h1>
+            <p class="category">${escapeHtml(category)}</p>
+            <p class="desc">${escapeHtml(description)}</p>
+        </div>`
+                : `<h1 class="statement${image ? ' statement--beside' : ''}">${escapeHtml(headline)}<span>${escapeHtml(description)}</span></h1>`
+        }
     </div>
-</div>
+    ${image ? `<div class="mat mat--${imageKind}"><img class="${imageKind}" src="${image}" alt="" /></div>` : ''}
 </body>
 </html>`;
 }
 
+const HOME_PORTRAIT = '/branding/avatar.jpg';
+const themes = await loadThemes();
 const routes = await loadSeoRoutes();
 const only = process.argv.slice(2);
 const cards = routes.filter(
@@ -184,18 +148,20 @@ try {
         const image = isHome ? await toDataUrl(HOME_PORTRAIT) : card.screenshot ? await toDataUrl(card.screenshot) : '';
 
         const poster = {
-            eyebrow: card.eyebrow,
             headline: card.headline,
-            description: isHome ? '' : truncate(card.description, 130),
+            category: card.tone ? card.eyebrow : '',
+            // Project descriptions open with a complete phrase; anything after the dash is detail.
+            description: card.tone ? card.description.split(' — ')[0].replace(/\.?$/, '.') : card.description,
             image,
-            imageSize: isHome ? { width: 400, height: 400 } : { width: 500, height: 312 },
+            imageKind: isHome ? 'portrait' : 'screenshot',
+            tone: card.tone ?? 'sage',
         };
 
         const name = path.basename(card.imagePath);
         const darkName = name.replace(/\.png$/, '-dark.png');
         const jobs = [
-            { name, html: renderPoster({ ...poster, theme: THEMES.light }) },
-            { name: darkName, html: renderPoster({ ...poster, theme: THEMES.dark }) },
+            { name, html: renderPoster({ ...poster, theme: themes.light }) },
+            { name: darkName, html: renderPoster({ ...poster, theme: themes.dark }) },
         ];
 
         for (const job of jobs) {

@@ -1,5 +1,4 @@
-import { getTotalExperienceYearsLabel, projects } from '../data/portfolio';
-import { posts } from '../data/blogs';
+import { getProjectTone, getTotalExperienceYearsLabel, projects, type ProjectTone } from '../data/portfolio';
 import { showcaseApps } from '../data/showcase';
 import { SITE_URL } from './site';
 
@@ -12,6 +11,7 @@ export interface OgCard {
     description: string;
     chips?: string[];
     screenshot?: string;
+    tone?: ProjectTone;
 }
 
 export interface SeoRoute {
@@ -21,9 +21,9 @@ export interface SeoRoute {
     description: string;
     heading: string;
     ogTitle: string;
-    type: 'website' | 'article';
+    type: 'website';
     image: string;
-    imageType: 'image/png' | 'image/jpeg';
+    imageType: 'image/png';
     imageAlt: string;
     card?: OgCard;
 }
@@ -45,8 +45,8 @@ const home: SeoRoute = {
     card: {
         imagePath: '/og/og-home.png',
         eyebrow: 'Full-Stack Developer',
-        headline: 'Turning complex ideas into reliable digital products.',
-        description: 'React, React Native, Node.js, and AWS — shipping fast without sacrificing quality.',
+        headline: 'Rajeshwar Kashyap',
+        description: 'Full-stack developer building web, mobile and desktop products that ship.',
     },
 };
 
@@ -70,25 +70,6 @@ const showcase: SeoRoute = {
     },
 };
 
-const blogs: SeoRoute = {
-    path: '/blogs',
-    url: `${SITE_URL}/blogs`,
-    title: 'Writing — Rajeshwar Kashyap',
-    ogTitle: 'Writing — Notes on building software',
-    description: "Thoughts on building software, lessons from production, and things I've learned along the way.",
-    heading: 'Blog',
-    type: 'website',
-    image: `${SITE_URL}/og/og-blogs.png`,
-    imageType: 'image/png',
-    imageAlt: 'Writing by Rajeshwar Kashyap',
-    card: {
-        imagePath: '/og/og-blogs.png',
-        eyebrow: 'Writing',
-        headline: 'Notes on building software.',
-        description: "Lessons from production, architecture decisions, and things I've learned along the way.",
-    },
-};
-
 const projectRoutes: SeoRoute[] = projects.map((project) => ({
     path: `/projects/${project.slug}`,
     url: `${SITE_URL}/projects/${project.slug}`,
@@ -107,29 +88,11 @@ const projectRoutes: SeoRoute[] = projects.map((project) => ({
         description: project.description,
         chips: project.technologies.slice(0, 5),
         screenshot: project.screenshots,
+        tone: getProjectTone(project.slug),
     },
 }));
 
-// Unsplash covers are resized to the 1200x630 OG ratio instead of generating
-// a card, so articles keep their photographic header.
-function ogCover(url: string) {
-    return `${url.split('?')[0]}?auto=format&fit=crop&w=1200&h=630&q=80`;
-}
-
-const blogRoutes: SeoRoute[] = posts.map((post) => ({
-    path: `/blogs/${post.slug}`,
-    url: `${SITE_URL}/blogs/${post.slug}`,
-    title: `${post.title} — Rajeshwar Kashyap`,
-    ogTitle: post.title,
-    description: post.excerpt,
-    heading: post.title,
-    type: 'article',
-    image: ogCover(post.cover),
-    imageType: 'image/jpeg',
-    imageAlt: post.title,
-}));
-
-export const seoRoutes: SeoRoute[] = [home, showcase, blogs, ...projectRoutes, ...blogRoutes];
+export const seoRoutes: SeoRoute[] = [home, showcase, ...projectRoutes];
 
 export function getSeoForPath(pathname: string): SeoRoute {
     const normalized = pathname.replace(/\/+$/, '') || '/';

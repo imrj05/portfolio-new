@@ -1,40 +1,61 @@
-import TechnicalSection from './TechnicalSection';
-import { experience, formatExperienceRange, getTotalExperienceDuration } from '../data/portfolio';
+import { useState } from 'react';
+import { Plus } from 'lucide-react';
+import Section from './Section';
+import Reveal from './Reveal';
+import {
+    experience,
+    formatExperienceRange,
+    getTotalExperienceDuration,
+    type Experience,
+} from '../data/portfolio';
+
+function ExperienceRow({ entry }: { entry: Experience }) {
+    const [open, setOpen] = useState(Boolean(entry.current));
+    const panelId = `experience-${entry.startDate}`;
+
+    return (
+        <div className="xp-row" data-open={open || undefined}>
+            <h3 className="xp-heading">
+                <button
+                    type="button"
+                    className="xp-trigger"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => setOpen((value) => !value)}
+                >
+                    <span className="xp-company">{entry.company}</span>
+                    <span className="xp-role">{entry.role}</span>
+                    <span className="xp-period">{formatExperienceRange(entry)}</span>
+                    <Plus className="xp-icon" aria-hidden="true" />
+                </button>
+            </h3>
+            <div className="xp-panel" id={panelId}>
+                <div className="xp-panel-inner">
+                    <p className="xp-description">{entry.description}</p>
+                    <p className="xp-detail">{entry.skills.join(', ')}</p>
+                    {entry.url ? (
+                        <a className="link" href={entry.url} target="_blank" rel="noopener noreferrer">
+                            Visit {entry.company}
+                        </a>
+                    ) : null}
+                </div>
+            </div>
+        </div>
+    );
+}
 
 export default function ExperienceSection() {
     return (
-        <TechnicalSection
+        <Section
             id="experience"
-            label="Experience"
-            intro={`${getTotalExperienceDuration()} of hands-on experience across full-stack product development, APIs, team coordination, and modern web tooling.`}
-            meta="2018–Present"
-           
+            title="Experience"
+            intro={`${getTotalExperienceDuration()} across full-stack product development, APIs and team coordination.`}
         >
-            <div className="xp-table">
-                <div className="xp-head" aria-hidden="true">
-                    <span>Company</span>
-                    <span>Role</span>
-                    <span>Period</span>
-                </div>
-
-                {experience.map((exp) => (
-                    <div className="xp-row" key={`${exp.company}-${exp.startDate}`}>
-                        <span className="xp-company">
-                            {exp.url ? (
-                                <a href={exp.url} target="_blank" rel="noopener noreferrer">
-                                    {exp.company}
-                                </a>
-                            ) : (
-                                exp.company
-                            )}
-                            {exp.current ? <span className="xp-dot" aria-hidden="true" /> : null}
-                        </span>
-
-                        <span className="xp-role">{exp.role}</span>
-                        <span className="xp-period">{formatExperienceRange(exp)}</span>
-                    </div>
+            <Reveal className="rows">
+                {experience.map((entry) => (
+                    <ExperienceRow entry={entry} key={entry.startDate} />
                 ))}
-            </div>
-        </TechnicalSection>
+            </Reveal>
+        </Section>
     );
 }

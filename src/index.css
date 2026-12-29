@@ -1,48 +1,46 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 /*
- * Palette — warm "paper & ink" neutrals with a single ember accent.
- * Every text pair below is measured ≥ 4.5:1 on both --background and --surface.
- * --accent is reserved for one moment per view (statement tile, selection, link hover).
- * --status-available only marks "open to work" / "current role", always next to a text label.
+ * Palette: soft green-grey neutrals and one pine accent. Flat fills only.
+ * Every text color measures at least 4.5:1 on both --background and --surface.
+ * --mat-* are the muted mats behind project screenshots, the only other color on the page.
  */
 :root {
-    --background: #fafaf9;
-    --surface: #f2f1ee;
-    --surface-strong: #e8e6e2;
-    --text-primary: #141412;
-    --text-secondary: #57534e;
-    --text-label: #6f6a64;
-    --accent: #ea580c;
-    --accent-text: #c2410c;
-    --accent-ink: #1c0a02;
-    --status-available: #16a34a;
-    --border: #e5e3df;
-    --image-outline: rgb(0 0 0 / 0.1);
-    --container: 74rem;
+    --background: #f9faf9;
+    --surface: #eff2f0;
+    --text-primary: #1b1f1d;
+    --text-secondary: #545c58;
+    --text-label: #65706a;
+    --accent: #33695a;
+    --border: #e1e5e2;
+
+    --mat-sage: #dbe5dd;
+    --mat-sky: #d9e3ea;
+    --mat-sand: #eae4d6;
+    --mat-clay: #ecddd5;
+    --mat-mist: #dfe4e3;
+    --mat-moss: #e2e6d3;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --container: 70rem;
     color-scheme: light;
 }
 
 [data-theme='dark'] {
-    --background: #0c0c0b;
-    --surface: #161614;
-    --surface-strong: #1f1f1c;
-    --text-primary: #f2f1ee;
-    --text-secondary: #a8a29e;
-    --text-label: #8c8680;
-    --accent: #fb7a3c;
-    --accent-text: #fb7a3c;
-    --accent-ink: #1c0a02;
-    --status-available: #4ade80;
-    --border: #262522;
-    --image-outline: rgb(255 255 255 / 0.1);
-    color-scheme: dark;
-}
+    --background: #131514;
+    --surface: #1c1f1d;
+    --text-primary: #e8ebe9;
+    --text-secondary: #a5ada9;
+    --text-label: #8a938e;
+    --accent: #9cc7b6;
+    --border: #282c2a;
 
-/* Suppress every color transition for the single frame a theme swap happens */
-.theme-switching,
-.theme-switching * {
-    transition: none !important;
+    --mat-sage: #26312b;
+    --mat-sky: #232d34;
+    --mat-sand: #312d24;
+    --mat-clay: #342a26;
+    --mat-mist: #282d2c;
+    --mat-moss: #2c3023;
+
+    color-scheme: dark;
 }
 
 * {
@@ -52,24 +50,24 @@
 }
 
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: 5rem;
 }
 
 body {
+    min-height: 100vh;
     background: var(--background);
     color: var(--text-primary);
-    font-family: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 1rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    min-height: 100vh;
-    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1,
 h2,
 h3 {
+    font-weight: 500;
     text-wrap: balance;
 }
 
@@ -77,19 +75,15 @@ p {
     text-wrap: pretty;
 }
 
-code,
-pre {
-    font-family: 'JetBrains Mono', monospace;
-}
-
 ::selection {
     background: var(--accent);
-    color: var(--accent-ink);
+    color: var(--background);
 }
 
 :focus-visible {
-    outline: 2px solid var(--text-primary);
-    outline-offset: 3px;
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
 }
 
 #main:focus {
@@ -101,11 +95,11 @@ pre {
     top: 0.75rem;
     left: 1rem;
     z-index: 200;
-    padding: 0.55rem 0.8rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 0.5rem;
     background: var(--text-primary);
     color: var(--background);
-    font-family: 'Inter Tight', system-ui, sans-serif;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     text-decoration: none;
     transform: translateY(-300%);
 }
@@ -115,76 +109,91 @@ pre {
 }
 
 .container {
+    width: 100%;
     max-width: var(--container);
-    margin: 0 auto;
-    padding: 0 2rem;
+    margin-inline: auto;
+    padding-inline: 2rem;
 }
 
 @media (max-width: 640px) {
     .container {
-        padding: 0 1.25rem;
+        padding-inline: 1.25rem;
     }
 }
 
-/* Reveal animations */
-@keyframes slideUp {
+/* ==========================================================================
+   Motion
+   Everyone gets the fades. Travel and blur need prefers-reduced-motion: no-preference.
+   ========================================================================== */
+
+/* Page entrance. Hidden state lives in the keyframe, so content is never stuck invisible. */
+.enter {
+    animation: fade-in 0.6s var(--ease-out) both;
+}
+
+.enter-1 { animation-delay: 90ms; }
+.enter-2 { animation-delay: 180ms; }
+.enter-3 { animation-delay: 270ms; }
+
+@keyframes fade-in {
     from {
         opacity: 0;
-        transform: translateY(24px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
     }
 }
 
-@keyframes fadeIn {
+@keyframes rise-in {
     from {
         opacity: 0;
+        translate: 0 14px;
+        filter: blur(4px);
     }
 }
 
-/* Hidden state lives in the `from` keyframe only, so content is never stuck invisible */
-.animate-reveal {
-    animation: fadeIn 0.5s ease-out both;
+/* Scroll entrance, switched on once by <Reveal> */
+.reveal {
+    opacity: 0;
+    transition: opacity 0.7s var(--ease-out);
+}
+
+.reveal[data-revealed] {
+    opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .animate-reveal {
-        animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-}
-
-.stagger-1 { animation-delay: 80ms; }
-.stagger-2 { animation-delay: 160ms; }
-.stagger-3 { animation-delay: 240ms; }
-.stagger-4 { animation-delay: 320ms; }
-.stagger-5 { animation-delay: 400ms; }
-.stagger-6 { animation-delay: 480ms; }
-.stagger-7 { animation-delay: 560ms; }
-.stagger-8 { animation-delay: 640ms; }
-
-@media (prefers-reduced-motion: reduce) {
     html {
-        scroll-behavior: auto;
+        scroll-behavior: smooth;
     }
 
+    .enter {
+        animation-name: rise-in;
+        animation-duration: 0.8s;
+    }
+
+    .reveal {
+        translate: 0 20px;
+        transition: opacity 0.7s var(--ease-out), translate 0.9s var(--ease-out);
+    }
+
+    .reveal[data-revealed] {
+        translate: 0 0;
+    }
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-    width: 10px;
+@media print {
+    .reveal {
+        opacity: 1;
+        translate: none;
+    }
 }
 
-::-webkit-scrollbar-track {
-    background: var(--background);
+/* Theme swap: element transitions freeze for a frame while the page cross-fades as one image */
+.theme-switching,
+.theme-switching * {
+    transition: none !important;
 }
 
-::-webkit-scrollbar-thumb {
-    background: var(--border);
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--text-label);
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.35s;
+    animation-timing-function: ease-out;
 }

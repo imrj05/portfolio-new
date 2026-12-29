@@ -1,13 +1,11 @@
 import { useEffect, useRef } from 'react'
 import './App.css'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import SeoManager from './components/SeoManager'
 import HomePage from './pages/HomePage'
 import ShowcasePage from './pages/ShowcasePage'
-import BlogsPage from './pages/BlogsPage'
-import BlogDetailPage from './pages/BlogDetailPage'
 import ProjectDetailPage from './pages/ProjectDetailPage'
 
 function ScrollToHash() {
@@ -57,9 +55,8 @@ function App() {
                 <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/showcase" element={<ShowcasePage />} />
-                    <Route path="/blogs" element={<BlogsPage />} />
-                    <Route path="/blogs/:slug" element={<BlogDetailPage />} />
                     <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
                 <Footer />
             </div>

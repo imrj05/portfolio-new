@@ -1,5 +1,5 @@
-import { ArrowUpRight } from 'lucide-react';
 import { socialLinks } from '../data/portfolio';
+import Reveal from './Reveal';
 
 export default function Footer() {
     const year = new Date().getFullYear();
@@ -7,21 +7,20 @@ export default function Footer() {
     return (
         <footer className="site-footer" id="contact">
             <div className="container">
-                <a className="footer-talk" href={`mailto:${socialLinks.email}`}>
-                    Let's talk
-                    <ArrowUpRight aria-hidden="true" />
-                </a>
+                <Reveal>
+                    <h2 className="footer-title">Let’s talk</h2>
+                    <a className="footer-email" href={`mailto:${socialLinks.email}`}>
+                        {socialLinks.email}
+                    </a>
+                </Reveal>
 
-                <nav className="footer-links" aria-label="Contact links">
-                    <a className="footer-link" href={`mailto:${socialLinks.email}`}>Email</a>
-                    <a className="footer-link" href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a className="footer-link" href={socialLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a className="footer-link" href={socialLinks.twitter} target="_blank" rel="noopener noreferrer">X / Twitter</a>
-                </nav>
-
-                <div className="footer-credit">
-                    <span>Design &amp; development — Rajeshwar Kashyap</span>
-                    <span>© {year}</span>
+                <div className="footer-base">
+                    <span>© {year} Rajeshwar Kashyap</span>
+                    <nav className="footer-links" aria-label="Social links">
+                        <a href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href={socialLinks.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href={socialLinks.twitter} target="_blank" rel="noopener noreferrer">X / Twitter</a>
+                    </nav>
                 </div>
             </div>
         </footer>

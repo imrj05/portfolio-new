@@ -1,18 +1,18 @@
-import TechnicalSection from './TechnicalSection';
+import Section from './Section';
+import Reveal from './Reveal';
 import { services } from '../data/portfolio';
 
 export default function ServicesSection() {
     return (
-        <TechnicalSection id="services" label="Services">
-            <div className="services-list">
-                {services.map((service, i) => (
-                    <div className="service-row" key={service.title}>
-                        <span className="service-index">{String(i + 1).padStart(2, '0')}</span>
-                        <h3 className="service-title">{service.title}</h3>
-                        <p className="service-desc">{service.description}</p>
+        <Section id="services" title="Services">
+            <Reveal className="services-grid">
+                {services.map((service) => (
+                    <div key={service.title}>
+                        <h3 className="item-title">{service.title}</h3>
+                        <p className="item-text">{service.description}</p>
                     </div>
                 ))}
-            </div>
-        </TechnicalSection>
+            </Reveal>
+        </Section>
     );
 }

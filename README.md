@@ -52,10 +52,6 @@ What I focus on:
 | **Password Generator** | Chrome extension for passwords, passphrases and PINs, generated locally with Web Crypto | [Chrome Web Store](https://chromewebstore.google.com/detail/securepass-generator/iillkojencnommaljcgiommobneopafa) · [Repo](https://github.com/imrj05/password-ganerator) |
 | **React Native Animated Toast Alerts** | Toast library for React Native — stacked animations, swipe to dismiss, theme-aware | [npm](https://www.npmjs.com/package/react-native-animated-toast-alerts) · [Repo](https://github.com/imrj05/react-native-animated-toast-alerts) |
 
-## Writing
-
-I write about building software — architecture decisions, lessons from production, and things I've picked up along the way.
-
 ## Contact
 
 - Email — [rajeshwar@rajeshwarkashyap.in](mailto:rajeshwar@rajeshwarkashyap.in)

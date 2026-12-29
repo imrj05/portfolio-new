@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Sun, Moon } from 'lucide-react';
 
 type Theme = 'light' | 'dark';
@@ -28,8 +29,17 @@ export default function ThemeToggle() {
 
   const toggleTheme = () => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    setTheme(next);
+    const swap = () => {
+      applyTheme(next);
+      flushSync(() => setTheme(next));
+    };
+
+    // Cross-fade the whole page as one image; browsers without support swap instantly.
+    if (document.startViewTransition) {
+      document.startViewTransition(swap);
+    } else {
+      swap();
+    }
   };
 
   return (

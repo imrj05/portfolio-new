@@ -666,3 +666,15 @@ export const works = workOrder
 export function getProjectBySlug(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
+
+// Muted mat colors behind project screenshots; the values are in index.css.
+const projectTones = ['sage', 'sky', 'sand', 'clay', 'mist', 'moss'] as const;
+
+export type ProjectTone = (typeof projectTones)[number];
+
+// Follows the Work order, so neighbours on the home page never share a tone
+// and a project keeps the same one on every page.
+export function getProjectTone(slug: string): ProjectTone {
+  const index = Math.max(workOrder.indexOf(slug), 0);
+  return projectTones[index % projectTones.length];
+}
